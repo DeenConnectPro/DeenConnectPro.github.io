@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeenConnect Pro</title>
+    
+    <!-- 1. FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- 2. ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- 3. STYLES -->
+    <style>
+        :root {
+            --primary: #0d3b33;       /* Deep Emerald */
+            --primary-light: #1a5247;
+            --gold: #c5a059;          /* Muted Gold */
+            --bg: #f8f9fa;            /* Clean Off-White */
+            --surface: #ffffff;
+            --text-main: #2d3436;
+            --text-light: #636e72;
+            --shadow: 0 10px 30px -10px rgba(0,0,0,0.08);
+            --radius: 20px;
+        }
+
+        * { box-sizing: border-box; outline: none; }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* HEADER */
+        .app-header {
+            background: var(--surface);
+            padding: 1rem 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .brand {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* --- FIXED NAVIGATION BAR --- */
+        .nav-wrapper {
+            display: flex;
+            /* Force horizontal layout, no wrapping */
+            flex-wrap: nowrap; 
+            justify-content: center;
+            gap: 10px;
+            overflow-x: auto; /* Enable scrolling if screen is too small */
+            -webkit-overflow-scrolling: touch; /* Smooth scroll on mobile */
+            padding: 5px 15px; /* Padding on sides */
+            
+            /* Hide scrollbar for cleaner look */
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none;  /* IE 10+ */
+        }
+        
+        /* Hide scrollbar for Chrome/Safari/Opera */
+        .nav-wrapper::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Mobile Adjustment: Align start so first button isn't cut off */
+        @media (max-width: 600px) {
+            .nav-wrapper {
+                justify-content: flex-start;
+            }
+        }
+
+        nav button {
+            background: transparent;
+            border: none;
+            color: var(--text-light);
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex; 
+            align-items: center; 
+            gap: 6px;
+            
+            /* CRITICAL: Prevents text from breaking into two lines */
+            white-space: nowrap; 
+            flex-shrink: 0; 
+        }
+
+        nav button:hover { background: rgba(0,0,0,0.03); color: var(--primary); }
+        
+        nav button.active { 
+            background: var(--primary); 
+            color: white; 
+            box-shadow: 0 4px 12px rgba(13, 59, 51, 0.2); 
+        }
+
+        /* LAYOUT */
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+            min-height: 80vh;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* CARDS & GRIDS */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+        
+        .card {
+            background: var(--surface);
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0,0,0,0.02);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover { transform: translateY(-3px); box-shadow: 0 15px 35px -10px rgba(0,0,0,0.12); }
+
+        /* QURAN */
+        .surah-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .surah-item:hover { background: #fcfcfc; padding-left: 20px; }
+        .surah-num { 
+            font-size: 0.8rem; color: var(--gold); font-weight: bold; 
+            background: rgba(197, 160, 89, 0.1); width: 30px; height: 30px; 
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;
+        }
+        .surah-info h3 { margin: 0; font-size: 1rem; color: var(--text-main); }
+        .surah-info p { margin: 0; font-size: 0.8rem; color: var(--text-light); }
+        .surah-ar { font-family: 'Amiri', serif; font-size: 1.4rem; color: var(--primary); }
+
+        /* READER */
+        .reader-header { text-align: center; margin-bottom: 40px; padding-bottom: 20px; border-bottom: 1px solid #eee; }
+        .bismillah { font-family: 'Amiri', serif; font-size: 2rem; color: var(--primary); margin-top: 20px; }
+        .ayah-box { margin-bottom: 40px; text-align: right; border-bottom: 1px solid #f9f9f9; padding-bottom: 30px; }
+        .ayah-ar { font-family: 'Amiri', serif; font-size: 2.2rem; line-height: 2.4; color: #000; margin-bottom: 15px; }
+        .ayah-en { font-size: 1.05rem; line-height: 1.6; color: var(--text-main); text-align: left; }
+        .ayah-marker { color: var(--gold); font-size: 1.2rem; margin-right: 10px; }
+
+        /* TASBIH */
+        .tasbih-wrapper {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            min-height: 50vh;
+        }
+        .tasbih-input {
+            border: none; border-bottom: 2px solid #eee;
+            text-align: center; font-size: 1.5rem; color: var(--text-main);
+            padding: 10px; margin-bottom: 30px; background: transparent;
+            font-family: 'Amiri', 'Inter', sans-serif; width: 80%;
+        }
+        .tasbih-input:focus { border-color: var(--primary); }
+        
+        .tasbih-btn {
+            width: 220px; height: 220px;
+            border-radius: 50%;
+            background: radial-gradient(100% 100% at 30% 30%, var(--surface) 0%, #f4f4f4 100%);
+            box-shadow: 20px 20px 60px #d1d9e6, -20px -20px 60px #ffffff;
+            border: none;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            cursor: pointer; transition: 0.1s;
+            position: relative;
+        }
+        .tasbih-btn:active { box-shadow: inset 10px 10px 20px #d1d9e6, inset -10px -10px 20px #ffffff; transform: scale(0.98); }
+        
+        .count-number { font-size: 5rem; font-weight: 700; color: var(--primary); }
+        .tap-label { font-size: 0.9rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 2px; margin-top: -10px; }
+        .reset-link { margin-top: 30px; color: var(--text-light); cursor: pointer; text-decoration: underline; font-size: 0.9rem; }
+
+        /* PRAYER TIMES */
+        .prayer-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 0; border-bottom: 1px solid #eee;
+        }
+        .prayer-row:last-child { border-bottom: none; }
+        .prayer-name { font-weight: 600; color: var(--text-main); }
+        .prayer-time { font-family: monospace; font-size: 1.2rem; color: var(--primary); background: rgba(13, 59, 51, 0.05); padding: 5px 10px; border-radius: 8px; }
+
+        /* UTILS */
+        .loader { width: 40px; height: 40px; border: 3px solid #eee; border-top: 3px solid var(--primary); border-radius: 50%; animation: spin 1s linear infinite; margin: 50px auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .btn { background: var(--primary); color: white; padding: 12px 24px; border: none; border-radius: 12px; cursor: pointer; font-size: 1rem; display: flex; align-items: center; gap: 10px; margin: 0 auto; transition: 0.2s; }
+        .btn:hover { background: var(--primary-light); box-shadow: 0 5px 15px rgba(13, 59, 51, 0.2); }
+        .back-btn { background: #eee; color: #333; margin-bottom: 20px; }
+        .back-btn:hover { background: #ddd; box-shadow: none; }
+
+    </style>
+
+    <!-- 4. REACT LIBRARIES -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+</head>
+<body>
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // --- COMPONENTS ---
+        
+        const Tasbih = () => {
+            const [count, setCount] = useState(0);
+            const [intention, setIntention] = useState("");
+            const increment = () => {
+                setCount(prev => prev + 1);
+                if (navigator.vibrate) navigator.vibrate(15);
+            };
+            return (
+                <div className="card tasbih-wrapper">
+                    <input type="text" className="tasbih-input" placeholder="Type what you are counting..." value={intention} onChange={(e) => setIntention(e.target.value)} />
+                    <button className="tasbih-btn" onClick={increment}>
+                        <span className="count-number">{count}</span>
+                        <span className="tap-label">TAP</span>
+                    </button>
+                    <div className="reset-link" onClick={() => { if(confirm('Reset counter?')) setCount(0); }}>Reset Counter</div>
+                </div>
+            );
+        };
+
+        const PrayerTimes = () => {
+            const [timings, setTimings] = useState(null);
+            const [loading, setLoading] = useState(true);
+            const [locationName, setLocationName] = useState("Locating...");
+
+            useEffect(() => {
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(
+                        (pos) => fetchTimings(pos.coords.latitude, pos.coords.longitude),
+                        () => fetchTimings(51.5074, -0.1278)
+                    );
+                } else { fetchTimings(51.5074, -0.1278); }
+            }, []);
+
+            const fetchTimings = (lat, lng) => {
+                const date = new Date();
+                const dateStr = `${date.getDate()}-${date.getMonth() + 1}-${date.getFullYear()}`;
+                axios.get(`https://api.aladhan.com/v1/timings/${dateStr}?latitude=${lat}&longitude=${lng}&method=2`)
+                    .then(res => {
+                        setTimings(res.data.data.timings);
+                        setLocationName(res.data.data.date.readable);
+                        setLoading(false);
+                    })
+                    .catch(err => setLoading(false));
+            };
+
+            if(loading) return <div className="loader"></div>;
+
+            return (
+                <div className="container" style={{maxWidth: '600px'}}>
+                    <div className="card">
+                        <div style={{textAlign: 'center', marginBottom: '20px'}}>
+                            <h2 style={{margin: 0, color: 'var(--primary)'}}>Prayer Times</h2>
+                            <p style={{color: 'var(--text-light)', marginTop: '5px'}}>{locationName}</p>
+                        </div>
+                        {['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'].map(p => (
+                            <div key={p} className="prayer-row">
+                                <span className="prayer-name">{p}</span>
+                                <span className="prayer-time">{timings[p]}</span>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            );
+        };
+
+        const HadithEngine = () => {
+            const [hadith, setHadith] = useState(null);
+            const [loading, setLoading] = useState(true);
+            const [collection, setCollection] = useState([]);
+
+            useEffect(() => {
+                axios.get('https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-bukhari.min.json')
+                    .then(res => {
+                        if(res.data?.hadiths) {
+                            setCollection(res.data.hadiths);
+                            setHadith(res.data.hadiths[Math.floor(Math.random() * res.data.hadiths.length)]);
+                        }
+                        setLoading(false);
+                    });
+            }, []);
+
+            const nextHadith = () => {
+                setHadith(null);
+                setTimeout(() => {
+                    setHadith(collection[Math.floor(Math.random() * collection.length)]);
+                }, 200);
+            };
+
+            if(loading && !hadith) return <div className="loader"></div>;
+
+            return (
+                <div className="container">
+                    <div className="card" style={{textAlign: 'center', padding: '40px'}}>
+                        <i className="fas fa-quote-right" style={{fontSize: '2rem', color: 'var(--gold)', opacity: 0.5}}></i>
+                        {hadith && (
+                            <>
+                                <p style={{fontSize: '1.25rem', lineHeight: '1.8', margin: '30px 0', fontStyle: 'italic'}}>"{hadith.text}"</p>
+                                <div style={{color: 'var(--primary)', fontWeight: 'bold', marginBottom: '40px'}}>
+                                    Sahih Al-Bukhari <span style={{fontWeight: '400', color: '#999'}}>#{hadith.hadithnumber}</span>
+                                </div>
+                                <button className="btn" onClick={nextHadith}>Read Another Hadith</button>
+                            </>
+                        )}
+                    </div>
+                </div>
+            );
+        };
+
+        const QuranApp = () => {
+            const [surahs, setSurahs] = useState([]);
+            const [selectedSurah, setSelectedSurah] = useState(null);
+            const [surahContent, setSurahContent] = useState(null);
+            const [loading, setLoading] = useState(false);
+
+            useEffect(() => {
+                axios.get('https://api.alquran.cloud/v1/surah').then(res => setSurahs(res.data.data));
+            }, []);
+
+            const loadSurah = (num) => {
+                setLoading(true);
+                setSelectedSurah(num);
+                axios.get(`https://api.alquran.cloud/v1/surah/${num}/editions/quran-uthmani,en.sahih`)
+                    .then(res => {
+                        const ar = res.data.data[0];
+                        const en = res.data.data[1];
+                        setSurahContent({ info: ar, arAyahs: ar.ayahs, enAyahs: en.ayahs });
+                        setLoading(false);
+                    });
+            };
+
+            if(selectedSurah) {
+                return (
+                    <div className="container">
+                        <button className="btn back-btn" onClick={() => { setSelectedSurah(null); setSurahContent(null); }}>
+                            <i className="fas fa-arrow-left"></i> Back to Surahs
+                        </button>
+
+                        {loading || !surahContent ? <div className="loader"></div> : (
+                            <div className="card">
+                                <div className="reader-header">
+                                    <h1 style={{color: 'var(--primary)'}}>{surahContent.info.englishName}</h1>
+                                    <p style={{color: 'var(--text-light)'}}>{surahContent.info.name}</p>
+                                    <div className="bismillah">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+                                </div>
+                                {surahContent.arAyahs.map((ayah, i) => (
+                                    <div key={ayah.number} className="ayah-box">
+                                        <div className="ayah-ar">{ayah.text} <span className="ayah-marker">۝</span></div>
+                                        <div className="ayah-en"><span style={{color: 'var(--gold)', fontWeight: 'bold', marginRight: '5px'}}>{ayah.numberInSurah}.</span> {surahContent.enAyahs[i].text}</div>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+                );
+            }
+
+            return (
+                <div className="container">
+                    <div className="card" style={{padding: '0'}}>
+                        {surahs.map(s => (
+                            <div key={s.number} className="surah-item" onClick={() => loadSurah(s.number)}>
+                                <div style={{display:'flex', alignItems:'center'}}>
+                                    <div className="surah-num">{s.number}</div>
+                                    <div className="surah-info"><h3>{s.englishName}</h3><p>{s.englishNameTranslation}</p></div>
+                                </div>
+                                <div className="surah-ar">{s.name}</div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            );
+        };
+
+        const NamesList = () => {
+            const [names, setNames] = useState([]);
+            useEffect(() => { axios.get('https://api.aladhan.com/v1/asmaAlHusna').then(res => setNames(res.data.data)); }, []);
+            if(names.length === 0) return <div className="loader"></div>;
+            return (
+                <div className="container">
+                    <div className="grid">
+                        {names.map(n => (
+                            <div key={n.number} className="card" style={{textAlign: 'center'}}>
+                                <div style={{fontFamily: 'Amiri', fontSize: '2.5rem', color: 'var(--primary)'}}>{n.name}</div>
+                                <div style={{fontWeight: 'bold', marginTop: '10px'}}>{n.transliteration}</div>
+                                <div style={{color: 'var(--text-light)', fontSize: '0.9rem'}}>{n.en.meaning}</div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            );
+        };
+
+        // --- MAIN SHELL ---
+        const App = () => {
+            const [activeTab, setActiveTab] = useState('quran');
+            return (
+                <div>
+                    <header className="app-header">
+                        <div className="brand">DeenConnect</div>
+                        <div className="nav-wrapper">
+                            <nav style={{display:'flex', gap:'10px'}}>
+                                <button className={activeTab === 'quran' ? 'active' : ''} onClick={() => setActiveTab('quran')}>
+                                    <i className="fas fa-book-quran"></i> Quran
+                                </button>
+                                <button className={activeTab === 'hadith' ? 'active' : ''} onClick={() => setActiveTab('hadith')}>
+                                    <i className="fas fa-scroll"></i> Hadith
+                                </button>
+                                <button className={activeTab === 'prayer' ? 'active' : ''} onClick={() => setActiveTab('prayer')}>
+                                    <i className="fas fa-clock"></i> Prayer
+                                </button>
+                                <button className={activeTab === 'tasbih' ? 'active' : ''} onClick={() => setActiveTab('tasbih')}>
+                                    <i className="fas fa-fingerprint"></i> Tasbih
+                                </button>
+                                <button className={activeTab === 'names' ? 'active' : ''} onClick={() => setActiveTab('names')}>
+                                    <i className="fas fa-star"></i> Names
+                                </button>
+                            </nav>
+                        </div>
+                    </header>
+                    <main>
+                        {activeTab === 'quran' && <QuranApp />}
+                        {activeTab === 'hadith' && <HadithEngine />}
+                        {activeTab === 'prayer' && <PrayerTimes />}
+                        {activeTab === 'tasbih' && <Tasbih />}
+                        {activeTab === 'names' && <NamesList />}
+                    </main>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
